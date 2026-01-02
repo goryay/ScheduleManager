@@ -3,10 +3,14 @@ from time import sleep
 
 
 class Notification:
-    def __init__(self, user_id: str, message: str, send_at: datetime):
+    def __init__(self, user_id: str, message: str, send_at: datetime, priority="normal"):
         self.user_id = user_id
         self.message = message
         self.send_at = send_at
+        self.priority = priority
+
+    def send(self):
+        print(f"[{self.priority}] {message}")
 
     def __repr__(self):
         return f"Notification(to={self.user_id}, at={self.send_at}, msg={self.message})"
